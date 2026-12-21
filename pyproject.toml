@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "soi-served-copy-audit"
+version = "0.1.0"
+description = "In simulation, a snapshot audit flagged stalled low-precision weight copies. From a Science of Insight case study; tested in simulation."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "The Science of Insight" }]
+keywords = ["fine-tuning", "small-language-models", "statistics", "audit", "reproducibility"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+pandas = ["pandas>=1.5"]
+test = ["pytest>=7", "pytest-xdist>=3", "pandas>=1.5"]
+docs = ["mkdocs-material>=9.5"]
+dev = ["soi-served-copy-audit[test,docs]", "build>=1.2", "twine>=5", "ruff>=0.5"]
+
+[project.scripts]
+served-copy-audit = "served_copy_audit.__main__:run"
+
+[project.urls]
+Homepage = "https://github.com/The-Science-of-Insight/served-copy-audit"
+Documentation = "https://the-science-of-insight.github.io/served-copy-audit/"
+"Case study" = "https://insight.agenticstandardmodel.ai/slm/2026-12-13/case/"
+Issues = "https://github.com/The-Science-of-Insight/served-copy-audit/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/served_copy_audit"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "benchmarks", "docs", "README.md", "LICENSE", "CHANGELOG.md", "mkdocs.yml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-q -p no:cacheprovider --import-mode=importlib"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+# The tool's code is kept identical to its reviewed case study code, so lint is limited to errors.
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E702", "E731", "E741", "F401"]

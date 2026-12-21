@@ -1,0 +1,17 @@
+{
+ "repo": "served-copy-audit",
+ "dist": "soi-served-copy-audit",
+ "tool": "served_copy_audit",
+ "version": "0.1.0",
+ "domain": "slm",
+ "study_date": "2026-12-13",
+ "slug": "rollout-trainer-mismatch",
+ "headline": "In simulation, a snapshot audit flagged stalled low-precision weight copies",
+ "description": "In simulation, a snapshot audit flagged stalled low-precision weight copies. From a Science of Insight case study.",
+ "topics": [
+  "fine-tuning",
+  "small-language-models",
+  "science-of-insight"
+ ],
+ "case_url": "https://insight.agenticstandardmodel.ai/slm/2026-12-13/case/"
+}
