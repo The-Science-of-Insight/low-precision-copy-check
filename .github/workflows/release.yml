@@ -18,7 +18,7 @@ jobs:
           python -m pip install build twine pytest pytest-xdist pandas
           python -m build
           twine check --strict dist/*
-          python -m pip install --find-links dist --no-index soi-served-copy-audit
+          python -m pip install --find-links dist --no-index soi-low-precision-copy-check
           python -m pytest -n auto
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:

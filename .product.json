@@ -1,6 +1,8 @@
 {
- "repo": "served-copy-audit",
- "dist": "soi-served-copy-audit",
+ "repo": "low-precision-copy-check",
+ "dist": "soi-low-precision-copy-check",
+ "module": "low_precision_copy_check",
+ "old_repo": "served-copy-audit",
  "tool": "served_copy_audit",
  "version": "0.1.0",
  "domain": "slm",

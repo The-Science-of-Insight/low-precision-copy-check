@@ -1,8 +1,8 @@
-site_name: served-copy-audit
+site_name: low-precision-copy-check
 site_description: "In simulation, a snapshot audit flagged stalled low-precision weight copies"
-site_url: https://the-science-of-insight.github.io/served-copy-audit/
-repo_url: https://github.com/The-Science-of-Insight/served-copy-audit
-repo_name: The-Science-of-Insight/served-copy-audit
+site_url: https://the-science-of-insight.github.io/low-precision-copy-check/
+repo_url: https://github.com/The-Science-of-Insight/low-precision-copy-check
+repo_name: The-Science-of-Insight/low-precision-copy-check
 theme:
   name: material
   features: [content.code.copy]

@@ -1,7 +1,7 @@
 """Benchmark case for served_copy_audit: make(n, rng) returns a zero-argument call to time."""
 import numpy as np
 
-import served_copy_audit as tool
+import low_precision_copy_check as tool
 
 SIZES = {"small": 256, "large": 4096}
 

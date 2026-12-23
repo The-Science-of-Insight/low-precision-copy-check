@@ -11,7 +11,7 @@ This tool is the deliverable of one case study in [The Science of Insight](https
 4. passed independent review: a fresh reviewer re-ran the simulation and tests, checked every number against
    the saved results and looked for design flaws that would change the conclusions.
 
-Read the [full study](https://insight.agenticstandardmodel.ai/slm/2026-12-13/case/), including its [research log](https://insight.agenticstandardmodel.ai/slm/2026-12-13/log/) with every review.
+Read the [full study](https://insight.agenticstandardmodel.ai/slm/2026-12-13/case/) and its [knowledge graph](https://insight.agenticstandardmodel.ai/slm/2026-12-13/case/graph/), which records every round of the study.
 
 **Tested in simulation only** means the simulation shows the tool behaves as described under the simulated
 conditions. It does not show those conditions hold for your data. Read the *when not to* part of the docstring,

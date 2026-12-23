@@ -19,7 +19,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 inv = load_study()  # noqa: E402
-import served_copy_audit as tool  # noqa: E402
+import low_precision_copy_check as tool  # noqa: E402
 
 PUBLISHED = json.loads((HERE / "results.json").read_text())["results"]
 

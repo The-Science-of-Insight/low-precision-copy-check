@@ -1,22 +1,24 @@
-# served-copy-audit
+# low-precision-copy-check
 
-[![CI](https://github.com/The-Science-of-Insight/served-copy-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/The-Science-of-Insight/served-copy-audit/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/soi-served-copy-audit.svg)](https://pypi.org/project/soi-served-copy-audit/)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/The-Science-of-Insight/served-copy-audit/blob/main/LICENSE)
+[![CI](https://github.com/The-Science-of-Insight/low-precision-copy-check/actions/workflows/ci.yml/badge.svg)](https://github.com/The-Science-of-Insight/low-precision-copy-check/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/soi-low-precision-copy-check.svg)](https://pypi.org/project/soi-low-precision-copy-check/)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/The-Science-of-Insight/low-precision-copy-check/blob/main/LICENSE)
 ![Status](https://img.shields.io/badge/status-prototype%2C%20simulation--tested-orange)
 
 **In simulation, a snapshot audit flagged stalled low-precision weight copies.**
 
 served_copy_audit is a Python prototype: from two snapshots of master weights it returns, per tensor and overall, how much of the update reaches a BF16, 8-bit or 4-bit copy under three rounding rules, with warnings, chiefly for a stalled copy. Use it as a screen, not a clearance, in low-precision RL post-training. Tested only in simulation.
 
+In its case study, and in the docstring below, this tool is called `served_copy_audit`. Import it as `low_precision_copy_check`.
+
 A product of [The Science of Insight](https://github.com/The-Science-of-Insight). It came out of a published
-Small-model fine-tuning case study (2026-12-13): [overview](https://insight.agenticstandardmodel.ai/slm/2026-12-13/case/) · [paper](https://insight.agenticstandardmodel.ai/slm/2026-12-13/paper/) ·
-[software](https://insight.agenticstandardmodel.ai/slm/2026-12-13/software/) · [research log](https://insight.agenticstandardmodel.ai/slm/2026-12-13/log/).
+Small-model fine-tuning case study (2026-12-13): [overview](https://insight.agenticstandardmodel.ai/slm/2026-12-13/case/) · [paper](https://insight.agenticstandardmodel.ai/slm/2026-12-13/case/paper/) ·
+[software](https://insight.agenticstandardmodel.ai/slm/2026-12-13/case/software/) · [knowledge graph](https://insight.agenticstandardmodel.ai/slm/2026-12-13/case/graph/).
 
 ## Install
 
 ```bash
-pip install soi-served-copy-audit
+pip install soi-low-precision-copy-check
 ```
 
 numpy is the only dependency (pandas optional). Python 3.10 or newer.
@@ -24,11 +26,11 @@ numpy is the only dependency (pandas optional). Python 3.10 or newer.
 ## Use
 
 ```python
-import served_copy_audit
+import low_precision_copy_check
 ```
 
 ```bash
-served-copy-audit --help          # or: python -m served_copy_audit --help
+low-precision-copy-check --help          # or: python -m low_precision_copy_check --help
 ```
 
 | Function |
@@ -39,6 +41,10 @@ served-copy-audit --help          # or: python -m served_copy_audit --help
 | `audit(theta0, theta1, fmt, rule="nearest", rng=None, s=None)` |
 | `audit_tensors(before, after, fmt="bf16", rules=RULES, seed=0)` |
 | `warnings(measures, ties=True, unmoved=True)` |
+
+## Worked example
+
+[docs/examples/walkthrough.ipynb](examples/walkthrough.ipynb) applies the tool to data outside its case study, step by step, with outputs.
 
 ## When to trust it
 
@@ -143,7 +149,7 @@ python benchmarks/bench.py
 
 ## Documentation
 
-[https://the-science-of-insight.github.io/served-copy-audit/](https://the-science-of-insight.github.io/served-copy-audit/) (built from `docs/` with `mkdocs serve`).
+[https://the-science-of-insight.github.io/low-precision-copy-check/](https://the-science-of-insight.github.io/low-precision-copy-check/) (built from `docs/` with `mkdocs serve`).
 
 ## Releases
 

@@ -9,6 +9,8 @@ permissions:
   id-token: write
 jobs:
   deploy:
+    # GitHub Pages needs a public repository on the free plan
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
